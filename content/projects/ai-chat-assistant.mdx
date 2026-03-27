@@ -1,0 +1,67 @@
+---
+title: "AI Chat Assistant"
+description: "一个基于大语言模型的智能对话助手，支持多轮对话和工具调用"
+date: "2026-03-20"
+status: "completed"
+tech: ["Python", "FastAPI", "OpenAI", "React"]
+github: "https://github.com/example/ai-chat-assistant"
+demo: "https://ai-chat-demo.vercel.app"
+featured: true
+cover: "/images/projects/ai-chat.jpg"
+---
+
+## 项目简介
+
+AI Chat Assistant 是一个功能完整的智能对话系统，具备以下特性：
+
+- 🤖 多模型支持（GPT-4, Claude, 本地模型）
+- 💬 流式响应
+- 🔧 工具调用能力
+- 📝 对话历史管理
+
+## 技术架构
+
+```
+┌─────────────────────────────────────┐
+│           Frontend (React)          │
+├─────────────────────────────────────┤
+│         Backend (FastAPI)           │
+├─────────────────────────────────────┤
+│    LLM Provider (OpenAI/Claude)     │
+├─────────────────────────────────────┤
+│      Database (PostgreSQL)          │
+└─────────────────────────────────────┘
+```
+
+## 核心功能
+
+### 1. 多模型切换
+
+支持在不同 LLM 之间无缝切换：
+
+```python
+class ModelProvider:
+    def __init__(self, model_name: str):
+        self.model = self._load_model(model_name)
+
+    def chat(self, messages: list) -> str:
+        return self.model.generate(messages)
+```
+
+### 2. 流式响应
+
+实时显示 AI 回复，提升用户体验。
+
+### 3. 工具调用
+
+Agent 可以调用外部工具完成任务。
+
+## 项目截图
+
+> *此处放置项目截图*
+
+## 未来计划
+
+- [ ] 添加语音输入支持
+- [ ] 集成 RAG 能力
+- [ ] 支持多模态交互
